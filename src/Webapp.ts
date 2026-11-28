@@ -116,7 +116,16 @@ export const Webapp = {
 	setActiveDbKey(dbKey: string)
 	{
 		const props = PropertiesService.getUserProperties();
-		props.setProperty('MAESTRO_ACTIVE_DB', dbKey.toLowerCase());
+		const normalizedKey = dbKey.toLowerCase();
+		props.setProperty('MAESTRO_ACTIVE_DB', normalizedKey);
+		const dbs = Webapp.getUserDbs();
+		const found = dbs.find(d => d.dbKey.toLowerCase() === normalizedKey);
+		if (found && found.dbId)
+		{
+			props.setProperty('MAESTRO_ACTIVE_DB_ID', found.dbId);
+			props.setProperty('spreadsheetId', found.dbId);
+			props.setProperty('MAESTRO_ACTIVE_SPREADSHEET', found.dbId);
+		}
 		return { success: true };
 	},
 
@@ -161,22 +170,23 @@ export const Webapp = {
 		const dbKey = match[1].toLowerCase();
 
 		const dbs = Webapp.getUserDbs();
-		let db = dbs.find((d: { dbKey: string }) => d.dbKey === dbKey);
+		let db: { dbKey: string; dbId: string; name?: string } | undefined = dbs.find((d: { dbKey: string }) => d.dbKey === dbKey);
 
 		if (db)
 		{
 			return db;
 		}
 
-		db = DbManager.findDbByKey(dbKey);
-		if (db)
+		const foundDb = DbManager.findDbByKey(dbKey);
+		if (foundDb)
 		{
+			db = foundDb;
 			if (!dbs.some((d: { dbKey: string }) => d.dbKey === dbKey))
 			{
-				dbs.push(db);
+				dbs.push(db!);
 				Webapp.saveUserDbs(dbs);
 			}
-			return db;
+			return db!;
 		}
 
 		return null;

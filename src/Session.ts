@@ -23,7 +23,10 @@ export class Session
 		const found = dbs.find(d => d.dbKey.toLowerCase() === dbKey.toLowerCase());
 		if (found && found.dbId)
 		{
-			PropertiesService.getUserProperties().setProperty('MAESTRO_ACTIVE_DB_ID', found.dbId);
+			const props = PropertiesService.getUserProperties();
+			props.setProperty('MAESTRO_ACTIVE_DB_ID', found.dbId);
+			props.setProperty('spreadsheetId', found.dbId);
+			props.setProperty('MAESTRO_ACTIVE_SPREADSHEET', found.dbId);
 		}
 		cachedDb = null;
 		cachedDbId = null;
@@ -32,7 +35,7 @@ export class Session
 	static getActiveDbId(): string
 	{
 		const props = PropertiesService.getUserProperties();
-		let activeDbId = props.getProperty('MAESTRO_ACTIVE_DB_ID') || props.getProperty('MAESTRO_ACTIVE_SPREADSHEET');
+		let activeDbId = props.getProperty('spreadsheetId') || props.getProperty('MAESTRO_ACTIVE_DB_ID') || props.getProperty('MAESTRO_ACTIVE_SPREADSHEET');
 		if (activeDbId)
 		{
 			return activeDbId;
@@ -44,6 +47,8 @@ export class Session
 		if (found && found.dbId)
 		{
 			props.setProperty('MAESTRO_ACTIVE_DB_ID', found.dbId);
+			props.setProperty('spreadsheetId', found.dbId);
+			props.setProperty('MAESTRO_ACTIVE_SPREADSHEET', found.dbId);
 			return found.dbId;
 		}
 

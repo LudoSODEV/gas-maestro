@@ -11,7 +11,6 @@
 					<tr>
 						<th>Nom de la base (dbKey)</th>
 						<th>Nom Google Drive</th>
-						<th>Identifiant de la base (dbId)</th>
 						<th>Actions</th>
 					</tr>
 				</thead>
@@ -21,15 +20,13 @@
 							<input v-model="db.dbKey" type="text" />
 						</td>
 						<td>
-							<input v-model="db.name" type="text" />
-						</td>
-						<td>
-							<input v-model="db.dbId" type="text" style="width: 250px;" />
+							<div style="display: flex; align-items: center; gap: 8px;">
+								<a v-if="db.dbId && !db.dbId.startsWith('mock')" :href="'https://docs.google.com/spreadsheets/d/' + db.dbId" target="_blank" title="Ouvrir la feuille Google Sheets" style="font-size: 18px; text-decoration: none; cursor: pointer;">🔗</a>
+								<input v-model="db.name" type="text" style="flex: 1;" />
+							</div>
 						</td>
 						<td>
 							<div class="actions-cell">
-								<a v-if="db.dbId && !db.dbId.startsWith('mock')" :href="'https://docs.google.com/spreadsheets/d/' + db.dbId" target="_blank" class="btn-link" title="Ouvrir le fichier">Ouvrir</a>
-								
 								<button v-if="dbs.length > 1 && db.dbKey !== activeDbKey" class="select-btn" @click="selectDb(db.dbKey)" title="Définir comme base active">Sélectionner</button>
 								<span v-else-if="db.dbKey === activeDbKey" class="active-badge">Active</span>
 
@@ -39,7 +36,7 @@
 						</td>
 					</tr>
 					<tr v-if="dbs.length === 0">
-						<td colspan="4" style="text-align: center;">Aucune base de données configurée.</td>
+						<td colspan="3" style="text-align: center;">Aucune base de données configurée.</td>
 					</tr>
 				</tbody>
 			</table>
