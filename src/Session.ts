@@ -1,5 +1,5 @@
 import { Webapp } from './Webapp';
-import { Db } from './db';
+import { Db } from './Db';
 
 let cachedDb: Db | null = null;
 let cachedDbId: string | null = null;
@@ -77,7 +77,7 @@ export class Session
 		const dbId = Session.getActiveDbId();
 		if (!cachedDb || cachedDbId !== dbId)
 		{
-			cachedDb = new Db(dbId);
+			cachedDb = Db.openById(dbId);
 			cachedDbId = dbId;
 		}
 		return cachedDb;

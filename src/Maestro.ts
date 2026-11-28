@@ -1,5 +1,5 @@
 import { DbManager } from './DbManager';
-import { Db } from './db';
+import { Db } from './Db';
 import { Webapp } from './Webapp';
 import { AbstractFileSniffer } from './AbstractFileSniffer';
 import { AssoConnectFileSniffer } from './AssoConnect/FileSniffer';
