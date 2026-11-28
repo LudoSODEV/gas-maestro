@@ -123,8 +123,8 @@ export const Webapp = {
 		if (found && found.dbId)
 		{
 			props.setProperty('MAESTRO_ACTIVE_DB_ID', found.dbId);
-			props.setProperty('spreadsheetId', found.dbId);
-			props.setProperty('MAESTRO_ACTIVE_SPREADSHEET', found.dbId);
+			// spreadsheetId and MAESTRO_ACTIVE_DB_ID are currently identical
+			const spreadsheetId = found.dbId;
 		}
 		return { success: true };
 	},

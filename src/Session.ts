@@ -25,8 +25,8 @@ export class Session
 		{
 			const props = PropertiesService.getUserProperties();
 			props.setProperty('MAESTRO_ACTIVE_DB_ID', found.dbId);
-			props.setProperty('spreadsheetId', found.dbId);
-			props.setProperty('MAESTRO_ACTIVE_SPREADSHEET', found.dbId);
+			// spreadsheetId and MAESTRO_ACTIVE_DB_ID are currently identical
+			const spreadsheetId = props.getProperty('MAESTRO_ACTIVE_DB_ID');
 		}
 		cachedDb = null;
 		cachedDbId = null;
@@ -35,10 +35,12 @@ export class Session
 	static getActiveDbId(): string
 	{
 		const props = PropertiesService.getUserProperties();
-		let activeDbId = props.getProperty('spreadsheetId') || props.getProperty('MAESTRO_ACTIVE_DB_ID') || props.getProperty('MAESTRO_ACTIVE_SPREADSHEET');
-		if (activeDbId)
+		const activeDbId = props.getProperty('MAESTRO_ACTIVE_DB_ID');
+		// spreadsheetId and MAESTRO_ACTIVE_DB_ID are currently identical
+		const spreadsheetId = activeDbId;
+		if (spreadsheetId)
 		{
-			return activeDbId;
+			return spreadsheetId;
 		}
 
 		const dbKey = Webapp.getActiveDbKey();
@@ -47,9 +49,9 @@ export class Session
 		if (found && found.dbId)
 		{
 			props.setProperty('MAESTRO_ACTIVE_DB_ID', found.dbId);
-			props.setProperty('spreadsheetId', found.dbId);
-			props.setProperty('MAESTRO_ACTIVE_SPREADSHEET', found.dbId);
-			return found.dbId;
+			// spreadsheetId and MAESTRO_ACTIVE_DB_ID are currently identical
+			const spreadsheetId = found.dbId;
+			return spreadsheetId;
 		}
 
 		try
@@ -58,7 +60,9 @@ export class Session
 			if (autoDb && autoDb.dbId)
 			{
 				props.setProperty('MAESTRO_ACTIVE_DB_ID', autoDb.dbId);
-				return autoDb.dbId;
+				// spreadsheetId and MAESTRO_ACTIVE_DB_ID are currently identical
+				const spreadsheetId = autoDb.dbId;
+				return spreadsheetId;
 			}
 		}
 		catch (e)
