@@ -101,6 +101,21 @@ function Maestro_discardImportFile(fileId: string)
 	return ImportManager.discardImportFile(fileId);
 }
 
+function Maestro_getUserProperties()
+{
+	return Webapp.getUserProperties();
+}
+
+function Maestro_setUserProperty(key: string, value: string)
+{
+	return Webapp.setUserProperty(key, value);
+}
+
+function Maestro_deleteProperty(key: string)
+{
+	return Webapp.deleteProperty(key);
+}
+
 // Expose entry points to globalThis for Google Apps Script execution
 (globalThis as any).doGet = doGet;
 (globalThis as any).Maestro_getUserDbs = Maestro_getUserDbs;
@@ -116,3 +131,6 @@ function Maestro_discardImportFile(fileId: string)
 (globalThis as any).Maestro_listStagedImports = Maestro_listStagedImports;
 (globalThis as any).Maestro_executeImportAction = Maestro_executeImportAction;
 (globalThis as any).Maestro_discardImportFile = Maestro_discardImportFile;
+(globalThis as any).Maestro_getUserProperties = Maestro_getUserProperties;
+(globalThis as any).Maestro_setUserProperty = Maestro_setUserProperty;
+(globalThis as any).Maestro_deleteProperty = Maestro_deleteProperty;

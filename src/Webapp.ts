@@ -226,5 +226,25 @@ export const Webapp = {
 		}
 
 		return db;
+	},
+
+	getUserProperties(): Record<string, string>
+	{
+		const props = PropertiesService.getUserProperties();
+		return props.getProperties();
+	},
+
+	setUserProperty(key: string, value: string)
+	{
+		const props = PropertiesService.getUserProperties();
+		props.setProperty(key, value);
+		return { success: true, properties: props.getProperties() };
+	},
+
+	deleteProperty(key: string)
+	{
+		const props = PropertiesService.getUserProperties();
+		props.deleteProperty(key);
+		return { success: true, properties: props.getProperties() };
 	}
 };
